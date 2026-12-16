@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastfahrt, Arbeitszeit und Tarifanlehnung</title>
+<meta name="claude:search" content="Rechtliche Ausarbeitung zur Frage, ob Gastfahrten von Triebfahrzeugführern Arbeitszeit sind, mit EuGH-Rechtsprechung, Arbeitszeitgesetz und der Übernahme tariflicher Arbeitszeitregelungen per Betriebsvereinbarung. Schichtbeispiele als Zeitbalken, Handlungsoptionen und Prüfliste. Memo im Stil eines Bahn-Fahrplans in Weiß, Schwarz und Verkehrsrot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mut:light-dark(#555,#aaa);--line:light-dark(#111,#ddd);--soft:light-dark(#f2f2f2,#1b1b1b);--red:light-dark(#c8102e,#ff4d5e);--ok:light-dark(#1d6b3a,#5fd08a);--gast:light-dark(#c8102e,#ff4d5e);--fahrt:light-dark(#111,#e6e6e6);--pause:light-dark(#d9d9d9,#3a3a3a);--neben:light-dark(#8a8a8a,#8a8a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.58 Archivo,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+a{color:var(--red)}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{border-top:10px solid var(--red);padding:28px 0 8px}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;max-width:20ch}
+.lead{font-size:18.5px;max-width:68ch;margin:0 0 6px}
+.meta{color:var(--mut);font-size:14px;margin:8px 0 0}
+nav{display:flex;gap:18px;padding:14px 0;border-bottom:2px solid var(--line);margin-top:20px;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px}
+nav a:hover{color:var(--red)}
+@media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+section{padding:34px 0 10px;border-bottom:1px solid var(--pause)}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px;max-width:30ch}
+h3{font-size:18px;margin:22px 0 6px}
+p,li{max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;border-top:4px solid var(--line);margin-top:22px}
+.verdict div{padding:16px 18px 18px 0;border-bottom:1px solid var(--pause)}
+.verdict b{display:block;font-size:30px;font-stretch:112%;line-height:1.05;margin-bottom:6px}
+.verdict .no b{color:var(--red)}.verdict .yes b{color:var(--ok)}
+/* shift timelines */
+.tl{margin:26px 0 8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:0 0 22px}
+.row h4{margin:0;font-size:16px}
+.row h4 span{font-weight:700}
+.bar{display:flex;height:44px;border:2px solid var(--line)}
+.bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:600;overflow:hidden;white-space:nowrap;border-right:1px solid var(--bg)}
+.g{background:var(--gast);color:#fff}.f{background:var(--fahrt);color:var(--bg)}.p{background:var(--pause);color:var(--ink)}.n{background:var(--neben);color:#fff}.r{background:repeating-linear-gradient(45deg,var(--soft) 0 8px,var(--pause) 8px 10px);color:var(--ink)}
+.sum{font-size:14.5px;color:var(--mut)}
+.sum strong{color:var(--ink)}
+.bad{color:var(--red);font-weight:700}.good{color:var(--ok);font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;margin:4px 0 10px}
+.key span::before{content:"";display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.key .kg::before{background:var(--gast)}.key .kf::before{background:var(--fahrt)}.key .kn::before{background:var(--neben)}.key .kp::before{background:var(--pause)}.key .kr::before{background:var(--soft)}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:12px 0 8px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--pause)}
+th{border-bottom:2px solid var(--line);font-size:14px}
+td:first-child{font-weight:600}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border:1.5px solid currentColor}
+.tag.r{background:none;color:var(--red)}.tag.o{color:var(--ok)}.tag.m{color:var(--mut)}
+.box{background:var(--soft);padding:18px 20px;border-left:6px solid var(--red);margin:18px 0}
+.box p{margin:6px 0}
+ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
+.src li{font-size:14.5px;margin-bottom:6px}
+footer{padding:26px 0 50px;color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--pause)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}.bar i{font-size:10.5px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="w">
+<h1>Gastfahrt ist Arbeitszeit. Fahrbar bleibt der Betrieb trotzdem.</h1>
+<p class="lead">Das Amt hat mit seiner Aussage recht, und weder eine Betriebsvereinbarung noch ein Tarifvertrag kann daran etwas ändern. Gebunden ist aber nur die <strong>Arbeitszeit von 10 Stunden</strong>, nicht die Schicht. Wer Gastfahrten in Übernachtungs­umläufe und echte Pausen einplant und die nötigen Tarifblöcke sauber übernimmt, kann weiter fahren.</p>
+<p class="meta">Ausarbeitung zur BV Arbeitszeit (Fassung 05 vom 27.10.2026, gültig ab 01.11.2026) und BV Bereitschaft · Stand 16.12.2026 · Ersteinschätzung, keine Rechtsberatung</p>
+<div class="verdict">
+<div class="no"><b>Nein</b>Eine BV kann Gastfahrt nicht aus der Arbeitszeit herausnehmen (EuGH, Länderbehörden).</div>
+<div class="yes"><b>Ja</b>Eine Schicht von 14 Stunden bleibt möglich, wenn höchstens 10 Stunden davon Arbeitszeit sind.</div>
+<div class="yes"><b>Ja</b>Gastfahrt darf niedriger <em>bezahlt</em> werden, wenn das im Arbeitsvertrag steht und der Mindestlohn eingehalten ist.</div>
+<div class="no"><b>Nein</b>Keine Kombination aus mehreren Tarifverträgen. Ein Tarifvertrag, davon mehrere Blöcke.</div>
+</div>
+<nav class="scroll"><a href="#bvcheck">Ihre BV im Abgleich</a><a href="#eugh">EuGH</a><a href="#arbzg">ArbZG</a><a href="#schichten">Schichtbeispiele</a><a href="#hebel">Hebel</a><a href="#tarif">Welcher Tarifvertrag</a><a href="#bv">BV anpassen</a><a href="#schritte">Nächste Schritte</a><a href="#quellen">Quellen</a></nav>
+</header>
+
+<main class="w">
+<section id="bvcheck">
+<h2>Ihre BV im Abgleich: An sieben Stellen muss sie geändert werden</h2>
+<p>Der Kern der Beanstandung steht in § 2: Die BV erklärt Gastfahrt ausdrücklich zur Nicht-Arbeitszeit. Genau das trägt nach EuGH C-110/24 und der Linie der Länderbehörden nicht mehr. Der Rest der BV ist gut gebaut und lässt sich darauf umstellen. Die 14 h Schicht, die 10 h Grenze, die 4-Stunden-Regel und die Übernahmetechnik in § 5 können bleiben.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Fundstelle</th><th>Was die BV heute sagt</th><th>Problem</th><th>Änderung</th></tr></thead>
+<tbody id="bvrows"></tbody>
+</table>
+</div>
+<div class="box">
+<p><strong>Was das für die 4-Stunden-Regel bedeutet:</strong> Der 4-Stunden-Topf enthält künftig nur noch Ruhepausen und Rufbereitschaft. Gastfahrt wandert in die 10 Stunden. Beispiel 1 der Anlage 1 (1:00 Gastfahrt, 10:00 Zugleistung, 2:15 Gastfahrt) ergibt dann <strong>13:15 Stunden Arbeitszeit</strong> und ist unzulässig. Zulässig wäre derselbe Umlauf mit höchstens 6:45 Stunden Zugleistung, oder mit Übernachtung statt Rückfahrt. Beispiel 4 kommt auf 11:30 Stunden und muss ebenfalls neu gerechnet werden. Alle Beispiele der Anlage 1 mit Gastfahrt müssen neu gerechnet werden.</p>
+</div>
+</section>
+
+<section id="eugh">
+<h2>Der EuGH kennt nur Arbeit oder Ruhe, nichts dazwischen</h2>
+<div class="grid">
+<div>
+<p>Maßstab ist die Arbeitszeitrichtlinie 2003/88/EG. Arbeitszeit ist danach jede Zeit, in der der Arbeitnehmer dem Arbeitgeber zur Verfügung steht und seine Tätigkeit ausübt. Alles andere ist Ruhezeit. Eine Zwischenkategorie wie „Reisezeit mit geringer Belastung“ gibt es nicht.</p>
+<h3>Die zwei entscheidenden Urteile</h3>
+<p><strong>EuGH, 10.09.2015, C-266/14 (Tyco).</strong> Für Arbeitnehmer ohne festen Arbeitsort ist die Fahrt zum ersten und vom letzten Einsatzort Arbeitszeit. Die Fahrten gehören untrennbar zu ihrer Tätigkeit.</p>
+<p><strong>EuGH, 09.10.2025, C-110/24.</strong> Auch reine <em>Mitfahrer</em> leisten Arbeitszeit, wenn der Arbeitgeber Verkehrsmittel, Abfahrts- und Zielort sowie die Zeiten vorgibt. Sie können über diese Zeit nicht frei verfügen. Damit verwirft der EuGH die ältere deutsche „Beanspruchungstheorie“, nach der passives Reisen ohne Belastung keine Arbeit sei.</p>
+</div>
+<div>
+<h3>Was das für Ihre Tf bedeutet</h3>
+<p>Ein Triebfahrzeugführer auf Gastfahrt sitzt in einem vorgegebenen Zug, zu einer vorgegebenen Zeit, auf dem Weg zu einem vorgegebenen Ablöseort. Das ist genau der Fall aus C-110/24.</p>
+<div class="box">
+<p><strong>Die Behörden sehen das schon so.</strong> Der Länderausschuss für Arbeitsschutz (LASI) hat der EVG nach deren Angaben mitgeteilt, dass Gastfahrten Arbeitszeit sind. Begründung: Beschäftigte können die Zeit nicht frei im eigenen Interesse gestalten.</p>
+<p>Der DB-Lokführertarif zählt Fahrgastfahrten ebenfalls ausdrücklich zur Schicht (§ 42 Abs. 11 FGr 4-TV AGV MOVE EVG).</p>
+</div>
+<p><strong>Wichtig:</strong> Der EuGH entscheidet nur über den <em>Arbeitsschutz</em>, nicht über die Bezahlung. Das ist Ihr Spielraum (siehe Hebel 5).</p>
+</div>
+</div>
+</section>
+
+<section id="arbzg">
+<h2>Das Arbeitszeitgesetz begrenzt die Arbeitszeit, nicht die Schicht</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Regel</th><th>Ohne Tarifvertrag</th><th>Mit übernommenem Tarifblock (§ 7 Abs. 3 ArbZG)</th></tr></thead>
+<tbody>
+<tr><td>Tägliche Arbeitszeit</td><td>8 h, bis 10 h, wenn im Schnitt von 6 Monaten 8 h je Werktag (§ 3)</td><td>Über 10 h nur, wenn regelmäßig und in erheblichem Umfang Arbeitsbereitschaft oder Bereitschaftsdienst anfällt (§ 7 Abs. 1 Nr. 1a). Längerer Ausgleichszeitraum möglich (Nr. 1b)</td></tr>
+<tr><td>Ruhepausen</td><td>30 min ab 6 h, 45 min ab 9 h (§ 4)</td><td>In Verkehrsbetrieben Aufteilung in Kurzpausen (§ 7 Abs. 1 Nr. 2)</td></tr>
+<tr><td>Ruhezeit</td><td>11 h. <strong>In Verkehrsbetrieben schon ohne TV 10 h</strong>, Ausgleich innerhalb von 4 Wochen oder einem Monat (§ 5 Abs. 2)</td><td>Verkürzung um bis zu 2 h, also 9 h, z. B. bei auswärtiger Ruhe (§ 7 Abs. 1 Nr. 3)</td></tr>
+<tr><td>Schichtlänge</td><td>Gesetzlich nicht begrenzt. Begrenzt wird sie faktisch durch 10 h Arbeitszeit, Pausen und Ruhezeit</td><td>Tarifliche Obergrenzen, z. B. 14 h mit mindestens 2 h Unterbrechung ab 12 h (§ 42 Abs. 13 FGr 4-TV)</td></tr>
+<tr><td>Wochenschnitt</td><td>48 h (6 Werktage × 8 h)</td><td>Über 48 h nur mit schriftlicher Einwilligung des Mitarbeiters (§ 7 Abs. 2a, 7)</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Die Folge für Ihre BV:</strong> Die Werte 10 h Höchstarbeitszeit, 8 h Regelarbeitszeit und 14 h Schichtlänge widersprechen sich nicht. Zwischen 10 h Arbeitszeit und 14 h Schicht müssen aber bis zu 4 h liegen, die <em>wirklich</em> Pause oder freie Unterbrechung sind. Nach der LASI-Definition heißt das: Der Tf hat die Zeit zur freien Verfügung, darf sich entfernen und muss keine Anrufe des Disponenten annehmen. Gastfahrt füllt diese Lücke nicht. Sie zählt in die 10 h.</p>
+</section>
+
+<section id="schichten">
+<h2>Drei Schichten im Vergleich: Rückfahrt im Zug sprengt die 10 Stunden</h2>
+<p>Beispiel 1 aus Anlage 1 Ihrer BV und ein langer Umlauf mit 4,5 h Gastfahrt. Die Werte von A3, B und C sind beispielhaft gewählt.</p>
+<div class="key"><span class="kg">Gastfahrt (Arbeitszeit)</span><span class="kf">Zugfahrt (Arbeitszeit)</span><span class="kn">Auf-/Abrüsten (Arbeitszeit)</span><span class="kp">Pause / freie Unterbrechung</span><span class="kr">Ruhezeit</span></div>
+<div class="tl" id="tl"></div>
+<div class="scale"><span>0 h</span><span>7 h</span><span>14 h</span></div>
+</section>
+
+<section id="hebel">
+<h2>Sechs Hebel, mit denen Sie weiter Züge fahren</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Hebel</th><th>Was er bringt</th><th>Rechtsgrundlage</th><th>Bewertung</th></tr></thead>
+<tbody id="hebelrows"></tbody>
+</table>
+</div>
+<div class="box">
+<p><strong>Was nicht funktioniert:</strong> Gastfahrt in der BV als „Reisezeit“, „Ruhezeit“ oder „Arbeitsbereitschaft“ zu bezeichnen. Ob etwas Arbeitszeit ist, hängt von den Umständen ab, nicht von der Bezeichnung. Ebenso wenig hilft eine Anreise direkt von zu Hause an den Ablöseort: Ohne festen Arbeitsort ist auch diese Fahrt nach Tyco und C-110/24 in der Regel Arbeitszeit.</p>
+</div>
+</section>
+
+<section id="tarif">
+<h2>Ein Tarifvertrag, mehrere Blöcke. Und nur einer, der für Sie gilt</h2>
+<div class="grid">
+<div>
+<h3>Keine Kombination aus mehreren Tarifverträgen</h3>
+<p>§ 7 Abs. 3 ArbZG erlaubt die Übernahme der abweichenden Regelungen „eines Tarifvertrags“. Wer den Ausgleichszeitraum aus Tarifvertrag A, die Ruhezeitverkürzung aus B und die Schichtlänge aus C nimmt, schafft eine Ordnung, die keine Tarifpartei so vereinbart hat. Die Schutzgarantie, auf der § 7 beruht, entfällt damit. Dieses Risiko sollten Sie nicht eingehen. <strong>Achtung, das betrifft Sie schon jetzt:</strong> § 5 Ihrer BV stammt aus dem BuRa-ZugTV. Kommen weitere Blöcke aus dem ETV dazu, mischen Sie zwei Tarifverträge. <strong>Empfehlung:</strong> ein Tarifvertrag als Quelle, daraus alle benötigten Blöcke vollständig, jeweils mit ihren Ausgleichsregeln.</p>
+<h3>Der Tarifvertrag muss für Ihren Betrieb gelten können</h3>
+<p>Übernehmen darf nur, wer im <em>Geltungsbereich</em> des Tarifvertrags liegt, also räumlich, fachlich und betrieblich so erfasst ist, als wäre er tarifgebunden. Haus- und Konzerntarife scheiden damit aus.</p>
+</div>
+<div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Tarifvertrag</th><th>Geltungsbereich</th><th>Eignung</th></tr></thead>
+<tbody>
+<tr><td>FGr 4-TV AGV MOVE EVG (DB-Lokführer)</td><td>Betrieblich nur die in Anlage 1 genannten DB-Unternehmen (§ 1 Abs. 1 b)</td><td><span class="tag r">nicht übernahmefähig</span><br>Taugt aber als Vorlage für die Formulierung</td></tr>
+<tr><td>Haustarife (Erfurter Bahn, Transdev, eurobahn usw.)</td><td>Nur das jeweilige Unternehmen</td><td><span class="tag r">nicht übernahmefähig</span></td></tr>
+<tr><td>ETV (EVG mit Arbeitgeberverband der NE-Bahnen)</td><td>Verbandstarif. Genau prüfen: Ist § 1 nach Branche formuliert (dann passt er) oder nur nach Mitgliedsliste?</td><td><span class="tag o">Alternative, wenn § 1 passt</span><br>Dann auch § 5 der BV auf den ETV umstellen</td></tr>
+<tr><td>BuRa-ZugTV AGV MOVE GDL</td><td>Bundes-Rahmentarif. <strong>Ihre BV nutzt ihn schon in § 5</strong> (Fassung 01.04.2017). Geltungsbereich und aktuelle Fassung (2024) prüfen</td><td><span class="tag o">naheliegend, wenn § 1 passt</span></td></tr>
+<tr><td>Branchentarifvertrag SPNV</td><td>Schienenpersonennahverkehr</td><td><span class="tag r">nicht für Güterverkehr</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="sum">Den ETV-Volltext konnte ich nicht einsehen, das EVG-Tarifregister ist nur für Mitglieder zugänglich. Die Bewertung des ETV hängt an seinem § 1 und an der Frage, ob § 9/§ 9a Öffnungen nach § 7 ArbZG enthalten.</p>
+</div>
+</div>
+<h3>Diese Blöcke brauchen Sie aus dem gewählten Tarifvertrag</h3>
+<ol class="steps">
+<li><strong>Ausgleichszeitraum</strong> verlängern (§ 7 Abs. 1 Nr. 1b), damit 10-Stunden-Tage regelmäßig planbar sind. Dazu gehört der zugehörige Durchschnitt.</li>
+<li><strong>Ruhezeitverkürzung bei auswärtiger Ruhe</strong> auf 9 h (§ 7 Abs. 1 Nr. 3), zusammen mit der Ausgleichsregel. Im DB-Muster: Ausgleich spätestens mit der übernächsten Ruhe in der Heimat.</li>
+<li><strong>Kurzpausen</strong> in Verkehrsbetrieben (§ 7 Abs. 1 Nr. 2), zusammen mit Mindestdauer und Voraussetzungen.</li>
+<li><strong>Schichtlänge und Unterbrechung</strong> (z. B. 14 h, ab 12 h mindestens 2 h Unterbrechung). Rechtlich ist das kein Fall des § 7, das Amt verlangt hierfür aber offenbar eine tarifliche Anlehnung.</li>
+<li>Nur wenn wirklich Arbeitsbereitschaft anfällt: <strong>Verlängerung über 10 h</strong> (§ 7 Abs. 1 Nr. 1a), mit der tariflichen Schwelle für den „erheblichen Umfang“ (DB-Muster: mindestens 30 %).</li>
+</ol>
+<p>Entgelt, Zulagen und Urlaub übernehmen Sie <strong>nicht</strong>. Für Vergütungsfragen sperrt § 77 Abs. 3 BetrVG die BV ohnehin.</p>
+</section>
+
+<section id="bv">
+<h2>Was in der BV Arbeitszeit konkret anzupassen ist</h2>
+<div class="grid">
+<ol class="steps">
+<li><strong>Präambel:</strong> „Übernahme abweichender tariflicher Regelungen gemäß § 7 Abs. 3 ArbZG aus dem [Tarifvertrag], Fassung vom …“. Statisch verweisen oder besser den Wortlaut übernehmen, keine Verweisung auf die „jeweils gültige Fassung“.</li>
+<li><strong>Klarstellung:</strong> „Gastfahrten, Wege zum und vom Übernachtungsort sowie Auf- und Abrüstzeiten sind Arbeitszeit im Sinne des ArbZG.“ Das nimmt dem Amt den Hauptkritikpunkt.</li>
+<li><strong>Trennung</strong> von drei Begriffen: Schichtlänge (max. 14 h), Arbeitszeit nach ArbZG (max. 10 h) und vergütete Zeit (regelt der Arbeitsvertrag).</li>
+</ol>
+<ol class="steps" start="4">
+<li><strong>Pausen und Unterbrechungen</strong> nach der LASI-Definition: frei verfügbar, Entfernen erlaubt, keine Erreichbarkeitspflicht. Sonst zählen sie als Arbeitszeit.</li>
+<li><strong>Übernachtungsregelung</strong> mit Hotelstandard, Wegezeiten und Höchstdauer der Ausbleibezeit.</li>
+<li><strong>Planungsregel:</strong> Umläufe mit mehr als ca. 3 h Gastfahrt werden als Übernachtungsumlauf oder mit Ablösung vor Ort geplant.</li>
+</ol>
+</div>
+<p><strong>BV Bereitschaft:</strong> Rufbereitschaft ist Ruhezeit, aber nur, solange die Reaktionszeit freie Gestaltung zulässt. Kurze Reaktionszeiten machen sie zu Arbeitszeit (EuGH C-344/19 und C-580/19, 09.03.2021). Ein Einsatz unterbricht die Ruhezeit. Die Gastfahrt zum Einsatzort ist ab Abruf Arbeitszeit.</p>
+<p class="sum"><strong>Ausblick:</strong> Im Juni 2026 hat das Bundesarbeitsministerium einen Referentenentwurf vorgelegt. Statt der täglichen soll eine wöchentliche Höchstarbeitszeit von 48 h möglich werden, nach dem Entwurf aber nur über Tarifverträge. In Kraft ist das noch nicht. Wenn es kommt, profitiert davon, wer eine saubere Übernahme nach § 7 Abs. 3 schon aufgebaut hat.</p>
+</section>
+
+<section id="schritte">
+<h2>Nächste Schritte</h2>
+<ol class="steps">
+<li><strong>BV § 2 und Anlagen 1 und 2 umstellen</strong>: Gastfahrt ist Arbeitszeit (Tabelle oben). Das ist die Antwort auf die Beanstandung und braucht keinen Tarifvertrag.</li>
+<li><strong>Beim Amt schriftlich nachfragen</strong>, welche konkrete Regelung der BV eine Tarifgrundlage braucht (Schichtlänge, Ruhezeit oder Ausgleichszeitraum) und ob die Klarstellung „Gastfahrt = Arbeitszeit“ die Beanstandung erledigt.</li>
+<li><strong>ETV-Volltext beschaffen</strong> (§ 1 Geltungsbereich, § 9/§ 9a Arbeitszeit) und den Geltungsbereich für Ihren Betrieb prüfen lassen.</li>
+<li><strong>Umläufe auswerten:</strong> Liste aller Umläufe mit Gastfahrtanteil. Jede Schicht mit mehr als 10 h Arbeitszeit inklusive Gastfahrt markieren.</li>
+<li><strong>Für die markierten Umläufe</strong> einen Hebel wählen: Übernachtung, Ablösung vor Ort, Pausenumbau oder anderer Startort.</li>
+<li><strong>Arbeitsverträge:</strong> Vergütung der Gastfahrt regeln (z. B. reduzierter Satz), Mindestlohn sicherstellen.</li>
+<li><strong>BV-Entwurf</strong> mit Präambel nach § 7 Abs. 3, Blöcken und Klarstellungen. Danach Prüfung durch eine Fachanwältin oder einen Fachanwalt für Arbeitsrecht.</li>
+</ol>
+</section>
+
+<section id="quellen">
+<h2>Quellen</h2>
+<ul class="src">
+<li>EuGH, Urteil vom 10.09.2015, C-266/14 (Tyco). <a href="https://www.hensche.de/Fahrt_Arbeitszeit_Fahrt_zur_Arbeit_kann_Arbeitszeit_sein_EuGH_C26614_10.09.2015.html">Besprechung hensche.de</a></li>
+<li>EuGH, Urteil vom 09.10.2025, C-110/24: Mitfahrzeit nach Vorgaben des Arbeitgebers ist Arbeitszeit. <a href="https://www.lto.de/recht/hintergruende/h/eugh-c11024-reisezeit-arbeit-mitfahrer">LTO, Löw (DLA Piper), 24.11.2025</a>. Urteilstext selbst nicht eingesehen, vor einer Zitierung bei curia prüfen.</li>
+<li>BAG, 18.03.2020, 5 AZR 36/19: Reisezeit darf geringer vergütet werden, Mindestlohn muss erreicht sein. BAG, 17.10.2018, 5 AZR 553/17 (Vergütung von Reisezeit). Beide zitiert nach LTO.</li>
+<li>EVG, Spickzettel Arbeitszeit (März 2026), S. 12–15 und 31: LASI-Aussage zu Gastfahrten und Pausendefinition. <a href="https://www.evg-online.org/fileadmin/dateien/dokumente/tarifpolitik/2026/26-03-11-EVG_Spickzettel_Arbeitszeit_260305_WEB.pdf">PDF</a></li>
+<li>FGr 4-TV AGV MOVE EVG (2025), §§ 1, 42, 43, 46, Anlage 12. <a href="https://lsjv.rlp.de/fileadmin/lsjv/Themen/Arbeit/LTTG/Tarifvertraege_SPNV/2.6_FG4_TV_2025_nbf.pdf">PDF, LSJV Rheinland-Pfalz</a></li>
+<li>ArbZG §§ 3, 4, 5, 7, 15. Arbeitszeitrichtlinie 2003/88/EG, Art. 2 und 17.</li>
+<li>Referentenentwurf Arbeitszeitgesetz Juni 2026: <a href="https://www.freshfields.com/de/unser-denken/briefings/2026/06/ruckschritt-bei-der-arbeitszeitreform">Freshfields-Briefing</a>, <a href="https://www.gegen-hartz.de/news/arbeitszeit-8-stunden-tag-fuer-arbeitnehmer-soll-fallen">gegen-hartz.de</a></li>
+</ul>
+</section>
+</main>
+<footer class="w">Ersteinschätzung auf Basis öffentlich zugänglicher Quellen und der BV Arbeitszeit (Fassung 05, 27.10.2026), keine Rechtsberatung. Den Volltext von BuRa-ZugTV und ETV konnte ich nicht einsehen, beide Register sind gesperrt. Vor Abschluss einer geänderten BV von einer Fachanwältin oder einem Fachanwalt für Arbeitsrecht prüfen lassen.</footer>
+
+<script>
+{
+const shifts=[
+ {t:'A · Beispiel 1 Ihrer Anlage 1, neu gerechnet',v:'bad',s:'1:00 Gastfahrt + 10:00 Zugleistung + 2:15 Gastfahrt = 13:15 h Arbeitszeit bei 14 h Schicht. Unzulässig, weil Gastfahrt Arbeitszeit ist.',p:[['g',1,'1 h'],['f',5,'Zugleistung 5 h'],['p',.75,''],['f',5,'Zugleistung 5 h'],['g',2.25,'Gastfahrt 2,25 h']]},
+ {t:'A2 · Derselbe Umlauf, korrigiert',v:'good',s:'Zugleistung auf 6:45 h begrenzt: 1:00 + 6:45 + 2:15 = 10:00 h Arbeitszeit, 45 min Pause, Schicht 10:45 h. Zulässig. Die fehlende Zugleistung übernimmt ein zweiter Tf oder ein Übernachtungsumlauf.',p:[['g',1,'1 h'],['f',3.5,'Zugleistung 3,5 h'],['p',.75,''],['f',3.25,'3,25 h'],['g',2.25,'Gastfahrt 2,25 h']]},
+ {t:'A3 · Langer Umlauf mit 4,5 h Gastfahrt am selben Tag',v:'bad',s:'4:30 Gastfahrt + 0:30 Aufrüsten + 5:00 Zugfahrt + 3:15 Gastfahrt = 13:15 h Arbeitszeit. Unzulässig.',p:[['g',4.5,'Gastfahrt 4,5 h'],['n',.5,''],['f',5,'Zugfahrt 5 h'],['p',.75,''],['g',3.25,'Gastfahrt 3,25 h']]},
+ {t:'B · Übernachtungsumlauf',v:'good',s:'Tag 1: Arbeitszeit 9,75 h, dann auswärtige Ruhe im Hotel (mit Tarifblock 9 h, sonst 10 bis 11 h). Tag 2 beginnt mit dem Rückzug: zulässig.',p:[['g',4.5,'Gastfahrt 4,5 h'],['n',.5,''],['f',4.5,'Zugfahrt 4,5 h'],['n',.25,''],['p',.75,''],['r',3.5,'Ruhe im Hotel →']]},
+ {t:'C · Lange Schicht mit echter Unterbrechung',v:'good',s:'Schicht 14 h, Arbeitszeit 9,75 h, 4,25 h frei verfügbare Unterbrechung (inklusive Pause nach § 4): zulässig, wenn der Tf in der Unterbrechung wirklich frei ist.',p:[['g',2,'Gastfahrt 2 h'],['n',.5,''],['f',4,'Zugfahrt 4 h'],['p',4.25,'freie Unterbrechung 4,25 h'],['f',3,'Zugfahrt 3 h'],['n',.25,'']]}
+];
+document.getElementById('tl').innerHTML=shifts.map(x=>`<div class="row"><h4>${x.t} <span class="${x.v}">${x.v==='bad'?'unzulässig':'zulässig'}</span></h4><div class="bar">${x.p.map(([c,h,l])=>`<i class="${c}" style="width:${h/14*100}%" title="${l||''}">${l}</i>`).join('')}</div><div class="sum">${x.s}</div></div>`).join('');
+
+const hebel=[
+ ['1 · Übernachtung statt Rückgastfahrt','Teilt einen 13-Stunden-Tag in zwei zulässige Tage. Der größte Hebel bei langen Gastfahrten.','§ 5 ArbZG; mit Tarifblock § 7 Abs. 1 Nr. 3 (9 h auswärtige Ruhe)','o','sofort umsetzbar'],
+ ['2 · Gastfahrt in der Planung reduzieren','Ablösung näher am Wohnort, Personal an Zielbahnhöfen, Pkw-Transfer, wo schneller als Zug (auch Arbeitszeit, aber kürzer), Kooperation mit Personaldienstleistern vor Ort.','Planung, Mitbestimmung § 87 Abs. 1 Nr. 2 BetrVG','o','sofort umsetzbar'],
+ ['3 · 10-Stunden-Tage voll ausnutzen','10 h sind jeden Tag erlaubt, solange der Schnitt 8 h je Werktag (48 h je Woche) hält. Mit Tarifblock auch über einen längeren Zeitraum.','§ 3 ArbZG; § 7 Abs. 1 Nr. 1b','o','sofort, Block verbessert'],
+ ['4 · Echte Pausen und Unterbrechungen','Wartezeiten am Ablöseort als frei verfügbare Unterbrechung gestalten: Tf darf weg, keine Erreichbarkeitspflicht. Dann keine Arbeitszeit.','§ 4 ArbZG; LASI-Definition','o','umsetzbar, Disziplin nötig'],
+ ['5 · Gastfahrt geringer bezahlen','Senkt die Kosten, nicht die Arbeitszeit. Gehört in den Arbeitsvertrag, nicht in die BV. Mindestlohn über die Gesamtzeit einhalten.','BAG 5 AZR 36/19; § 77 Abs. 3 BetrVG','m','nur Kostenhebel'],
+ ['6 · Über 10 h mit Arbeitsbereitschaft','Nur wenn in der Schicht regelmäßig und erheblich echte Arbeitsbereitschaft anfällt, etwa Warten auf der Lok in wacher Achtsamkeit. Gastfahrt selbst ist keine Arbeitsbereitschaft, diese Einordnung wäre angreifbar.','§ 7 Abs. 1 Nr. 1a ArbZG + Tarifblock','r','nur für Sonderfälle'],
+];
+const bv=[
+ ['§ 2 „Gastfahrten und Reisezeiten“ Nr. 1','Angeordnete passive Gastfahrt ist keine Arbeitszeit nach ArbZG.','Widerspricht EuGH C-110/24 und der LASI-Auslegung. Das ist der Kern der Beanstandung.','Umkehren: „Gastfahrten auf Anordnung sind Arbeitszeit im Sinne des ArbZG.“'],
+ ['§ 2 „Gastfahrten und Reisezeiten“ Nr. 2','Gastfahrt zählt nicht auf die 10 h und unterbricht die 11-stündige Ruhezeit nicht.','Arbeitszeit kann nicht in der Ruhezeit liegen. Eine Gastfahrt in der Ruhezeit verkürzt diese.','Streichen. Gastfahrt zählt auf die 10 h und auf die Pausenberechnung nach § 4.'],
+ ['§ 2 „Schichtlänge“ Nr. 3, dritter Spiegelstrich','Gastfahrt zählt zum 4-Stunden-Rest, „soweit nach EuGH nicht Arbeitszeit“.','Nach C-110/24 ist angeordnete Gastfahrt praktisch immer Arbeitszeit. Der Vorbehalt läuft leer und verwirrt.','Streichen. Der 4-Stunden-Rest besteht nur aus Ruhepausen und Rufbereitschaft.'],
+ ['§ 2 „Arbeitszeit im Sinne des Gesetzes“, Ausnahmeliste und Abs. 3','Gastfahrt und „Gastfahrt ohne Lenken eines Dienst-PKW“ sind ausgenommen.','Wie oben.','Beide Spiegelstriche streichen, auch in Anlage 2 (Begriffe „Arbeitszeit“, „Gastfahrt“, „Schichtlänge“, „Zeiten ohne Arbeitszeit“).'],
+ ['§ 2 Abs. 1 und 2, Beginn und Ende','Für Tf beginnt die Arbeitszeit mit dem Besteigen der Lok oder dem Betreten des Bahngeländes.','Bei Gastfahrt beginnt die Arbeitszeit mit Antritt der Gastfahrt bzw. Dienstbeginn, nicht erst an der Lok.','Ergänzen: „bei vorausgehender Gastfahrt mit deren Antritt; bei anschließender Gastfahrt mit deren Ende“.'],
+ ['§ 2 Abs. 3, Wartezeiten vor Arbeitsaufnahme','Wartezeit zwischen Gastfahrt und Arbeit sowie Warten auf den Zug sind keine Arbeitszeit (Rufbereitschaft).','Nur haltbar, wenn der Tf wirklich frei ist: Ort selbst wählen, sich entfernen, keine sofortige Reaktion. Muss er am Bahnhof bleiben, ist es nach Ihrer eigenen Definition Bereitschaft und damit Arbeitszeit.','Bedingungen ausdrücklich nennen (LASI-Definition). Sonst als Arbeitszeit zählen.'],
+ ['§ 5 Ruhezeit','Übernimmt § 3 Abs. 5 BuRa-ZugTV AGV MoVe vom 01.04.2017 nach § 7 Abs. 3 ArbZG.','Die Technik ist richtig. Offen: Gilt die Fassung 2017 noch (2024 neu abgeschlossen)? Liegt HSL im Geltungsbereich? Der Ausgleichszeitraum für auswärtige Ruhe ist „betrieblich festzulegen“, aber nicht festgelegt.','Fassung aktualisieren, Ausgleichszeitraum festlegen und weitere Blöcke nur aus demselben Tarifvertrag übernehmen.']
+];
+document.getElementById('bvrows').innerHTML=bv.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+const lab={o:'tag o',m:'tag m',r:'tag r'};
+document.getElementById('hebelrows').innerHTML=hebel.map(([a,b,c,k,d])=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td><td><span class="${lab[k]}">${d}</span></td></tr>`).join('');
+}
+</script>
+</body>
+</html>
